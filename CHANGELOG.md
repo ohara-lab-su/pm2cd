@@ -1,5 +1,17 @@
 # CHANGELOG
 
+## v0.1.4 (2026-12-22)
+
+- Exposed the installed distribution version through the package
+  `__version__` and `version.py`'s `version()`. Manage the version in
+  pyproject.toml.
+  DeviceProxy Factory is installed as a declared dependency.
+  <!-- modified by Kengo NAKADA (kengo.nakada@gmail.com) -->
+
+- Added a type update entry point for the shared Factory using the existing
+  device registration. Run `install-pyi.py` as a module or directly.
+  <!-- modified by Kengo NAKADA (kengo.nakada@gmail.com) -->
+
 ## v0.1.0 --- 2026-09-14
 
 `PM2CDsingle`, as implemented through v0.0.3, remains the actual controller class for use in a single process. The user-facing `PM2CD` class has been restructured as a multiprocess facade built on `ProcessExecutor`.
