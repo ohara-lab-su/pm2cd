@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## v0.1.4 (2026-12-22)
+
+- パッケージの `__version__` と `version.py` の `version()` で、
+  インストールした配布物の版を取得できる。版番号は pyproject.toml で管理する。
+  DeviceProxy Factory はインストール時に依存として導入される。
+  <!-- modified by Kengo NAKADA (kengo.nakada@gmail.com) -->
+
 ## v0.1.0 --- 2026-09-14
 
 v0.0.3 までの `PM2CDsingle` を単一 process
