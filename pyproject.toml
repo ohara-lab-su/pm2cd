@@ -18,7 +18,7 @@ dependencies = [
     # my-modules
     #"x_logger",
     "xlogger-py",
-    "device-proxy-factory>=0.0.1",
+    "device-proxy-factory>=0.0.2",
     # "packmol_util",
     # fnc
     # "pymatgen",

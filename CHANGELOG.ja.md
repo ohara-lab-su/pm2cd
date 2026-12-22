@@ -7,6 +7,10 @@
   DeviceProxy Factory はインストール時に依存として導入される。
   <!-- modified by Kengo NAKADA (kengo.nakada@gmail.com) -->
 
+- 既存の機器の DeviceProxy 登録から共通 Factory の型を更新できる。
+  `install-pyi.py` はモジュールとしてもファイルとしても起動できる。
+  <!-- modified by Kengo NAKADA (kengo.nakada@gmail.com) -->
+
 ## v0.1.0 --- 2026-09-14
 
 v0.0.3 までの `PM2CDsingle` を単一 process
