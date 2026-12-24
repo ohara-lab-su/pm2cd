@@ -1436,3 +1436,7 @@ TCP connection x 1
 これにより、単一 process の装置制御クラス、multi-process 制御、 FastAPI
 server/client を同じ Device/Ctrl
 設計の上に積み上げる構成になっています。
+
+## 作者
+
+K.NAKADA (kengo.nakada@gmail.com,kengo.nakada@mat.shimane-u.ac.jp)
