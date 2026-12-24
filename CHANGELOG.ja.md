@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## v0.1.5 (2026-12-24)
+
+- bugfix
+  <!-- modified by K.NAKADA (kengo.nakada@gmail.com,kengo.nakada@mat.shimane-u.ac.jp) -->
+
 ## v0.1.4 (2026-12-22)
 
 - パッケージの `__version__` と `version.py` の `version()` で、
