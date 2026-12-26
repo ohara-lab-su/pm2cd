@@ -7,7 +7,9 @@
 [![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Documentation-222222?logo=githubpages&logoColor=white)](https://ohara-lab-su.github.io/pm2cd/ja/)
 [![Ohara Lab](https://img.shields.io/badge/Ohara%20Lab-Home-4B5563?logo=homeassistant&logoColor=white)](https://ohara-lab-su.github.io/)
 
-PM2CD / PM2C-06A のPython制御ライブラリ。手動ガイドは添付ソースコードとツジ電子のPM4C-06Aシリーズ取扱説明書（改訂4、2022-04-15）に基づきます。
+PM2CD / PM2C-06A をPythonから制御します。接続方法、移動指令と完了判定、
+複数プロセスでの通信の共有を扱います。PM2C-06Aの装置仕様はツジ電子の
+「PM4C-06Aシリーズ取扱説明書」（改訂4、2022-04-15）に基づきます。
 
 ```{toctree}
 :maxdepth: 2
