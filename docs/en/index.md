@@ -19,5 +19,6 @@ manual/concepts
 manual/reference
 manual/examples
 manual/protocol
+manual/design_reference
 api/index
 ```
