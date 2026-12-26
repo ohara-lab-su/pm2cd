@@ -7,8 +7,10 @@
 [![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Documentation-222222?logo=githubpages&logoColor=white)](https://ohara-lab-su.github.io/pm2cd/en/)
 [![Ohara Lab](https://img.shields.io/badge/Ohara%20Lab-Home-4B5563?logo=homeassistant&logoColor=white)](https://ohara-lab-su.github.io/index.en.html)
 
-Python control library for PM2CD / PM2C-06A. The guides are grounded in the supplied Python source and the Tsujicon
-PM4C-06A Series operating manual (Revision 4, 2022-04-15).
+Control PM2CD and PM2C-06A from Python. The guide covers connections, motion
+commands, completion checks and shared communication across processes.
+The PM2C-06A specifications follow the Tsujicon PM4C-06A Series operating
+manual (Revision 4, 2022-04-15).
 
 ```{toctree}
 :maxdepth: 2
