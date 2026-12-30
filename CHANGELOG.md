@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## v0.1.7 (2026-12-31)
+
+- Restored the v0.1.5 parsing of the version, date and model in `VersionInfo`
+  and its original attribute assignment rules. The `raw` property remains
+  read-only. Results returned over REST still support `is_valid()` and
+  `is_pm2cd()`.
+  <!-- modified by K.NAKADA (kengo.nakada@gmail.com,kengo.nakada@mat.shimane-u.ac.jp) -->
+
 ## v0.1.6 (2026-12-30)
 
 - Call `is_*()` to check whether a motor is busy, driving, accelerating or
