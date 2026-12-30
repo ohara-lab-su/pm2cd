@@ -161,10 +161,10 @@ class PM2CDsingle:
         Returns:
             動作状態の場合は True。
         """
-        if status.is_busy:
+        if status.is_busy():
             return True
 
-        if status.is_driving:
+        if status.is_driving():
             return True
 
         return status.direction != "S"
@@ -255,7 +255,7 @@ class PM2CDsingle:
         return self._device.local()
 
     # @property
-    def version(self):
+    def version(self) -> Optional[VersionInfo]:
         return self.get_version()
 
     def get_version(
@@ -639,7 +639,7 @@ class PM2CDsingle:
         if status is None:
             return None
 
-        return status.is_busy
+        return status.is_busy()
 
     def wait_for_complete(
         self,

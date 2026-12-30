@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## v0.1.6 (2026-12-30)
+
+- Call `is_*()` to check whether a motor is busy, driving, accelerating or
+  decelerating, whether the controller is remote, and whether version and
+  model information are valid. The examples use the same calls. For REST,
+  use the same `pm2cd` version on both ends. Version results are now
+  reconstructed as typed objects, as are status results.
+  <!-- modified by K.NAKADA (kengo.nakada@gmail.com,kengo.nakada@mat.shimane-u.ac.jp) -->
+
 ## v0.1.5 (2026-12-24)
 
 - bugfix

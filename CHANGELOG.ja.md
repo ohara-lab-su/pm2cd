@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## v0.1.6 (2026-12-30)
+
+- モーターの BUSY・駆動・加速・減速、コントローラーの REMOTE、
+  版情報の有効性・装置型式を `is_*()` と呼んで判定するようにした。
+  配布例も更新した。REST 経由で状態を扱う場合は、サーバーとクライアントの
+  `pm2cd` を揃える。版情報も状態と同じく返却時に元の型に復元される。
+  <!-- modified by K.NAKADA (kengo.nakada@gmail.com,kengo.nakada@mat.shimane-u.ac.jp) -->
+
 ## v0.1.5 (2026-12-24)
 
 - bugfix
