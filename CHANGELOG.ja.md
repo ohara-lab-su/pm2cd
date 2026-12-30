@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## v0.1.7 (2026-12-31)
+
+- `VersionInfo` が装置の応答から版番号、日付、型式を読み取る処理と、
+  属性の更新制限を v0.1.5 と同じに戻した。`raw` は引き続き読み取り専用。
+  REST 経由で取得した結果にも `is_valid()` と `is_pm2cd()` を使用できる。
+  <!-- modified by K.NAKADA (kengo.nakada@gmail.com,kengo.nakada@mat.shimane-u.ac.jp) -->
+
 ## v0.1.6 (2026-12-30)
 
 - モーターの BUSY・駆動・加速・減速、コントローラーの REMOTE、

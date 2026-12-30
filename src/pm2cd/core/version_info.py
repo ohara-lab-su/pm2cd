@@ -4,7 +4,7 @@ from dataclasses import dataclass
 
 # VER? 応答を解析し、ファームウェア版・日付・装置型式を保持する。
 
-@dataclass(frozen=True, eq=False, init=False)
+@dataclass(eq=False, init=False)
 class VersionInfo:
     """``VER?`` 応答を解析して保持する。"""
 
@@ -13,28 +13,46 @@ class VersionInfo:
     _VERSION_PATTERN = re.compile('^\\d+(?:\\.\\d+)+$')
     _DATE_PATTERN = re.compile('^\\d{2,4}[-/]\\d{1,2}[-/]\\d{1,2}$')
 
-    def __init__(self, raw: str):
-        normalized = ""
-        version = ""
-        date = ""
-        model = ""
+    def __init__(
+        self,
+        raw: str,
+    ):
+        self._raw = ""
+        self._version = ""
+        self._date = ""
+        self._model = ""
+        self._is_valid = False
 
-        if isinstance(raw, str):
-            # 空白数の揺れを吸収してから、版、日付、型式の順に読む。
-            parts = raw.split()
-            if parts and self._VERSION_PATTERN.fullmatch(parts[0]):
-                normalized = " ".join(parts)
-                version = parts[0]
-                if len(parts) >= 2 and self._DATE_PATTERN.fullmatch(parts[1]):
-                    date = parts[1]
-                    model = " ".join(parts[2:])
-                else:
-                    model = " ".join(parts[1:])
+        if not isinstance(raw, str):
+            return
 
-        object.__setattr__(self, "raw", normalized)
-        object.__setattr__(self, "_version", version)
-        object.__setattr__(self, "_date", date)
-        object.__setattr__(self, "_model", model)
+        # 空白数の揺れを吸収してから、version/date/model の順に解析する。
+        normalized = ' '.join(raw.strip().split())
+        if not normalized:
+            return
+
+        parts = normalized.split(' ')
+        if not self._VERSION_PATTERN.fullmatch(parts[0]):
+            return
+
+        self._raw = normalized
+        self._version = parts[0]
+
+        # 日付が存在する形式と、日付を省略した形式の両方を受け入れる。
+        if len(parts) >= 2 and self._DATE_PATTERN.fullmatch(parts[1]):
+            self._date = parts[1]
+            self._model = ' '.join(parts[2:])
+        else:
+            self._model = ' '.join(parts[1:])
+
+        self._is_valid = True
+
+    @property
+    def raw(
+        self,
+    ):
+        """raw を返す。"""
+        return self._raw
 
     @property
     def version(
@@ -59,7 +77,7 @@ class VersionInfo:
 
     def is_valid(self) -> bool:
         """有効なバージョン番号を読めたかを返す。"""
-        return bool(self._version)
+        return self._is_valid
 
     def normalized_model(
         self,
@@ -77,7 +95,7 @@ class VersionInfo:
     def __str__(
         self,
     ) -> str:
-        return self.raw
+        return self._raw
 
     def __repr__(
         self,
