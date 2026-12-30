@@ -47,7 +47,7 @@ class PM2CDHardwareTest:
             raise AssertionError("STS?応答を取得できません")
         if status.remote_local != "R":
             raise AssertionError(f"REMOTEへ移行していません: {status.raw!r}")
-        if status.is_busy:
+        if status.is_busy():
             raise AssertionError(f"motor {self.motor} が停止していません")
 
     def _wait(
@@ -69,7 +69,7 @@ class PM2CDHardwareTest:
         value = self.ctrl.version()
         if value is None:
             raise AssertionError("VER?応答を取得できません")
-        if not value.is_pm2cd:
+        if not value.is_pm2cd():
             raise AssertionError(f"PM2CD系のVER?応答ではありません: {value.raw!r}")
         self._show("version", value.raw)
         self._show("hardware_version", self.ctrl.get_hardware_version())

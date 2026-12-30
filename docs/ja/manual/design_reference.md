@@ -638,8 +638,17 @@ PM2CD は状態取得 API で frozen dataclass を返します。
 - `LimitSwitchSetting`
 - `StopMode`
 
-これらを完全自動ディスパッチで JSON 化し、 client
-側で元の型へ復元するため、 **`ese774_frame v0.6.0` 以上を使用します。**
+完全自動ディスパッチでクライアントが元の型を復元するには、
+**`ese774_frame` v0.6.0 以上**が必要です。`version()` と
+`get_version()` の結果も `VersionInfo` として復元されます。
+
+`get_status()` で取得した `MotorStatus` の判定には `is_busy()`、
+`is_driving()`、`is_accelerating()`、`is_decelerating()` を呼びます。
+`ControllerStatus.is_remote()` と `VersionInfo.is_valid()`、
+`VersionInfo.is_pm2cd()` も、取得済みの値を判定するメソッドです。
+v0.1.6 で返却する状態データから判定用の真偽値を省き、
+元の状態値から同じ判定を求めます。サーバーとクライアントで
+同じ版の `pm2cd` を使用してください。
 
 ### 10.2 client
 

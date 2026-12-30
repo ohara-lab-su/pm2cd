@@ -110,7 +110,7 @@ class PM2CDDevice:
             return None
 
         value = VersionInfo(raw)
-        if not value.is_valid:
+        if not value.is_valid():
             self._logger.error(f"VER?応答を解釈できません: {raw!r}")
             return None
 

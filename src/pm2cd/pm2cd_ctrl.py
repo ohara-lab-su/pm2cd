@@ -310,7 +310,7 @@ class PM2CD:
         """
         return self._execute("local")
 
-    def version(self):
+    def version(self) -> Optional[VersionInfo]:
         """version を実行する。"""
         return self._execute("version")
 
