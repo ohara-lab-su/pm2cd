@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## v0.1.8 (2026-12-31)
+
+- Reverted the v0.1.6 and v0.1.7 changes to motor status, REMOTE status,
+  model checks and return types. As in v0.1.5, read `status.is_busy` as a
+  boolean. Use the same version on the server and client.
+  <!-- modified by K.NAKADA (kengo.nakada@gmail.com,kengo.nakada@mat.shimane-u.ac.jp) -->
+
 ## v0.1.7 (2026-12-31)
 
 - Restored the v0.1.5 parsing of the version, date and model in `VersionInfo`
