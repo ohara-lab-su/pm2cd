@@ -15,6 +15,10 @@ class MotorStatus:
     mcc_status: int
     position: int
     motor_status: str
+    is_busy: bool
+    is_driving: bool
+    is_accelerating: bool
+    is_decelerating: bool
     has_command_error: bool
     limit_stop_received: bool
     slow_stop_received: bool
@@ -25,22 +29,6 @@ class MotorStatus:
     hp_ls: bool
     hold_off: bool
     legacy_status_bits: int
-
-    def is_busy(self) -> bool:
-        """取得した状態で BUSY ビットが立っているかを返す。"""
-        return bool(self.mcc_status & 0x01)
-
-    def is_driving(self) -> bool:
-        """取得した状態で駆動中かを返す。"""
-        return bool(self.mcc_status & 0x02)
-
-    def is_accelerating(self) -> bool:
-        """取得した状態で加速中かを返す。"""
-        return bool(self.mcc_status & 0x04)
-
-    def is_decelerating(self) -> bool:
-        """取得した状態で減速中かを返す。"""
-        return bool(self.mcc_status & 0x08)
 
 
 def parse_motor_status_all(raw: str) -> Optional[List[MotorStatus]]:
@@ -112,6 +100,10 @@ def parse_motor_status_all(raw: str) -> Optional[List[MotorStatus]]:
                 mcc_status=mcc_status,
                 position=position_values[index],
                 motor_status=f"{mcc_status:02X}",
+                is_busy=bool(mcc_status & 0x01),
+                is_driving=bool(mcc_status & 0x02),
+                is_accelerating=bool(mcc_status & 0x04),
+                is_decelerating=bool(mcc_status & 0x08),
                 has_command_error=bool(mcc_status & 0x10),
                 limit_stop_received=bool(mcc_status & 0x20),
                 slow_stop_received=bool(mcc_status & 0x40),

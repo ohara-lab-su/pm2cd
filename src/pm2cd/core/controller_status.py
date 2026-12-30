@@ -9,11 +9,8 @@ class ControllerStatus:
     raw: str
     remote_local: str
     stopped_motor_count: int
+    is_remote: bool
     can_start: bool
-
-    def is_remote(self) -> bool:
-        """取得した状態が REMOTE モードかを返す。"""
-        return self.remote_local == 'R'
 
 
 def parse_controller_status(raw: str) -> Optional[ControllerStatus]:
@@ -33,5 +30,6 @@ def parse_controller_status(raw: str) -> Optional[ControllerStatus]:
         raw=text,
         remote_local=text[0],
         stopped_motor_count=count,
+        is_remote=text[0] == 'R',
         can_start=count > 0,
     )

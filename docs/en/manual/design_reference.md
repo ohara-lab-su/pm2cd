@@ -404,15 +404,7 @@ Public methods and type annotations generate the API without manually listing Py
 Status APIs return frozen dataclasses (`MotorStatus`, `ControllerStatus`, `HomeStatus`, `LimitStatus`, `MotorSetting`,
 `LimitSwitchSetting`, and `StopMode`). **`ese774_frame >= 0.6.0`** is required to serialize these as JSON and
 reconstruct the original types on the client. Both `SyncPM2CDClient` and `AsyncPM2CDClient` use the matching object
-name. Both `version()` and `get_version()` also return a reconstructed
-`VersionInfo` on the client.
-
-Call `is_busy()`, `is_driving()`, `is_accelerating()` or `is_decelerating()`
-on a `MotorStatus` returned by `get_status()`. The corresponding methods
-on controller and version results are `is_remote()`, `is_valid()` and
-`is_pm2cd()`. These methods use the received values. Starting with v0.1.6,
-the status data carries the underlying values for those checks. Use the
-same `pm2cd` version on the server and client.
+name.
 
 ```text
 FastApiServer

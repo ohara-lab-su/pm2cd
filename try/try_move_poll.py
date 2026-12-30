@@ -47,7 +47,7 @@ def main():
 
             print(status.position, flush=True)
 
-            if status.is_busy():
+            if status.is_busy:
                 inactive_count = 0
             else:
                 inactive_count += 1

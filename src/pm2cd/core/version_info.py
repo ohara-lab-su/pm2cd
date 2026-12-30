@@ -1,14 +1,10 @@
 import re
-from dataclasses import dataclass
 
 
 # VER? 応答を解析し、ファームウェア版・日付・装置型式を保持する。
 
-@dataclass(eq=False, init=False)
 class VersionInfo:
     """``VER?`` 応答を解析して保持する。"""
-
-    raw: str
 
     _VERSION_PATTERN = re.compile('^\\d+(?:\\.\\d+)+$')
     _DATE_PATTERN = re.compile('^\\d{2,4}[-/]\\d{1,2}[-/]\\d{1,2}$')
@@ -75,8 +71,11 @@ class VersionInfo:
         """model を返す。"""
         return self._model
 
-    def is_valid(self) -> bool:
-        """有効なバージョン番号を読めたかを返す。"""
+    @property
+    def is_valid(
+        self,
+    ):
+        """is_valid を返す。"""
         return self._is_valid
 
     def normalized_model(
@@ -84,9 +83,11 @@ class VersionInfo:
     ) -> str:
         return re.sub('[^A-Z0-9]', '', self._model.upper())
 
-    def is_pm2cd(self) -> bool:
-        """取得した型式が PM2CD 系列かを返す。"""
-        if not self.is_valid():
+    @property
+    def is_pm2cd(
+        self,
+    ) -> bool:
+        if not self._is_valid:
             return False
         if self.normalized_model not in {'PMXC06A', 'PM2C06A', 'PM2CD'}:
             return False
@@ -103,7 +104,7 @@ class VersionInfo:
         return (
             f"VersionInfo(version={self._version!r}, "
             f"date={self._date!r}, model={self._model!r}, "
-            f"is_valid={self.is_valid()!r})"
+            f"is_valid={self._is_valid!r})"
         )
 
 def main() -> None:
@@ -120,8 +121,8 @@ def main() -> None:
     print(f'date={value.date!r}')
     print(f'model={value.model!r}')
     print(f'normalized_model={value.normalized_model!r}')
-    print(f'is_pm2cd={value.is_pm2cd()}')
-    print(f'is_valid={value.is_valid()}')
+    print(f'is_pm2cd={value.is_pm2cd}')
+    print(f'is_valid={value.is_valid}')
 
 
 if __name__ == '__main__':

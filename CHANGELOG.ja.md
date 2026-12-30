@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## v0.1.8 (2026-12-31)
+
+- v0.1.6 と v0.1.7 の変更を取り消し、軸状態、REMOTE 状態、型式判定と戻り値を
+  v0.1.5 の仕様に戻した。取得した状態は `status.is_busy` で判定する。
+  サーバーとクライアントでは同じ版を使用する。
+  <!-- modified by K.NAKADA (kengo.nakada@gmail.com,kengo.nakada@mat.shimane-u.ac.jp) -->
+
 ## v0.1.7 (2026-12-31)
 
 - `VersionInfo` が装置の応答から版番号、日付、型式を読み取る処理と、
