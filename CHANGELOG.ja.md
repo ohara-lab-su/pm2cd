@@ -6,6 +6,11 @@
   v0.1.6 と v0.1.7 の変更を取り消し、軸状態、REMOTE 状態、型式判定と戻り値を
   v0.1.5 の仕様に戻した。取得した状態は `status.is_busy` で判定する。
   サーバーとクライアントでは同じ版を使用する。
+  [v0.1.6](https://github.com/ohara-lab-su/pm2cd/pull/37) で変更した版情報の解析と属性の扱いは
+  [v0.1.7](https://github.com/ohara-lab-su/pm2cd/pull/38) で先に戻した。
+  [v0.1.8](https://github.com/ohara-lab-su/pm2cd/pull/39) では、使用例も含めて `status.is_busy` を
+  真偽値として読む形に戻した。v0.1.6 と v0.1.7 のタグは残した。
+  v0.1.6 を取り込む直前の `main` と v0.1.8 の差は、`pyproject.toml` の版番号と変更履歴に限られる。
   <!-- modified by K.NAKADA (kengo.nakada@gmail.com,kengo.nakada@mat.shimane-u.ac.jp) -->
 
 ## v0.1.7 (2026-12-31)
@@ -21,6 +26,8 @@
   版情報の有効性・装置型式を `is_*()` と呼んで判定するようにした。
   配布例も更新した。REST 経由で状態を扱う場合は、サーバーとクライアントの
   `pm2cd` を揃える。版情報も状態と同じく返却時に元の型に復元される。
+  `VersionInfo` が装置の応答から版番号、日付、型式を読み取る処理も変更し、
+  初期化後は属性を再代入できないようにした。この2点は v0.1.7 で取り消した。
   <!-- modified by K.NAKADA (kengo.nakada@gmail.com,kengo.nakada@mat.shimane-u.ac.jp) -->
 
 ## v0.1.5 (2026-12-24)
