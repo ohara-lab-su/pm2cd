@@ -7,6 +7,12 @@
   the v0.1.6 and v0.1.7 changes to motor status, REMOTE status,
   model checks and return types. As in v0.1.5, read `status.is_busy` as a
   boolean. Use the same version on the server and client.
+  [v0.1.7](https://github.com/ohara-lab-su/pm2cd/pull/38) restored version parsing and attribute
+  handling after [v0.1.6](https://github.com/ohara-lab-su/pm2cd/pull/37). [v0.1.8](https://github.com/ohara-lab-su/pm2cd/pull/39)
+  restored `status.is_busy` as a boolean field and updated the examples accordingly.
+  Both earlier tags remain in place.
+  Compared with `main` just before v0.1.6, v0.1.8 differs only in the
+  version in `pyproject.toml` and the changelogs.
   <!-- modified by K.NAKADA (kengo.nakada@gmail.com,kengo.nakada@mat.shimane-u.ac.jp) -->
 
 ## v0.1.7 (2026-12-31)
@@ -24,6 +30,9 @@
   model information are valid. The examples use the same calls. For REST,
   use the same `pm2cd` version on both ends. Version results are now
   reconstructed as typed objects, as are status results.
+  `VersionInfo` also changed how it parsed the version, date and model from
+  the device response and prevented attribute reassignment after initialization.
+  v0.1.7 reverted these two changes.
   <!-- modified by K.NAKADA (kengo.nakada@gmail.com,kengo.nakada@mat.shimane-u.ac.jp) -->
 
 ## v0.1.5 (2026-12-24)
